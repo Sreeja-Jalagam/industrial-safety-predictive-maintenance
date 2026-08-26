@@ -1,53 +1,65 @@
-### Industrial Safety & Predictive Maintenance
+# Industrial Safety & Predictive Maintenance
 
 ## Machine Failure Risk Prediction System
 
+A machine learning-based predictive maintenance system that predicts machine failure probability, classifies operational risk, and provides maintenance recommendations using the AI4I 2020 Predictive Maintenance Dataset.
+
 ## Overview
+
 Industrial machines can experience failures due to factors such as excessive torque, high rotational speed, temperature variations, and tool wear.
-This project develops a Machine Learning-based predictive maintenance system that analyzes machine operating parameters and predicts the probability of machine failure.
 
-# The system provides:
+This project develops a machine learning system that analyzes machine operating parameters and predicts the probability of machine failure.
 
-> Failure probability
-> Failure prediction
-> Risk classification
-> Maintenance recommendations
+The system provides:
 
-A Streamlit web application is used to provide an interactive interface for the trained model.
+* Failure probability
+* Failure prediction
+* Risk classification
+* Maintenance recommendations
+
+A Streamlit web application provides an interactive interface for using the trained model.
 
 ## Problem Statement
 
 Unexpected machine failures can lead to:
-> Production downtime
-> Increased maintenance costs
-> Equipment damage
-> Safety risks
 
-The objective of this project is to develop a Machine Learning system that analyzes machine operating conditions and predicts the likelihood of machine failure, allowing potential risks to be identified earlier.
+* Production downtime
+* Increased maintenance costs
+* Equipment damage
+* Safety risks
+
+The objective of this project is to analyze machine operating conditions and identify potential failure risks before they result in unexpected machine downtime.
 
 ## Dataset
 
-The project uses the AI4I 2020 Predictive Maintenance Dataset.
-# The dataset contains:
-10,000 machine records
-14 columns
+This project uses the **AI4I 2020 Predictive Maintenance Dataset**.
 
-# Important features include:
-Type
-Air Temperature [K]
-Process Temperature [K]
-Rotational Speed [rpm]
-Torque [Nm]
-Tool Wear [min]
+The dataset contains:
 
-# Target variable:
-Machine Failure
-0 → No Failure
-1 → Failure
+* 10,000 machine records
+* 14 columns
+
+### Important Features
+
+* Type
+* Air Temperature [K]
+* Process Temperature [K]
+* Rotational Speed [rpm]
+* Torque [Nm]
+* Tool Wear [min]
+
+### Target Variable
+
+**Machine Failure**
+
+* `0` → No Failure
+* `1` → Failure
+
 The dataset also contains failure-mode indicators such as TWF, HDF, PWF, OSF, and RNF.
 
-## Machine Learning WorkFlow
+## Machine Learning Workflow
 
+```text
 Dataset
    |
 Data Analysis
@@ -71,71 +83,94 @@ Risk Classification
 Maintenance Recommendations
    |
 Streamlit Application
+```
 
 ## Data Preprocessing
 
-The following preprocessing steps were performed:
+The following steps were performed:
 
-1. Dataset loading using Pandas
-2. Dataset structure and data-type analysis
-3. Missing-value checking
-4. Target-variable analysis
-5. Machine-type distribution analysis
-6. Feature and failure relationship analysis
-7. Feature-target separation
-8. One-Hot Encoding of the categorical Type feature
-9. Train-test splitting
+1. Loaded the dataset using Pandas
+2. Examined dataset structure and data types
+3. Analyzed the target variable
+4. Analyzed machine-type distribution
+5. Studied relationships between features and machine failure
+6. Selected relevant input features
+7. Separated features and target variable
+8. Applied One-Hot Encoding to the categorical `Type` feature
+9. Split the dataset into training and testing sets
 
-# The model uses six input features:
->Type
->Air Temperature [K]
->Process Temperature [K]
->Rotational Speed [rpm]
->Torque [Nm]
->Tool Wear [min]
+### Model Input Features
+
+The model uses six input features:
+
+* Type
+* Air Temperature [K]
+* Process Temperature [K]
+* Rotational Speed [rpm]
+* Torque [Nm]
+* Tool Wear [min]
 
 ## One-Hot Encoding
-The Type feature contains three categories:
- H
- L
- M
-These were converted using One-Hot Encoding into:
-> Type_H
-> Type_L
-> Type_M
-This allows the categorical machine type to be processed by the machine learning model without assuming any numerical ordering between the categories.
+
+The `Type` feature is categorical and contains three machine types:
+
+* H
+* L
+* M
+
+One-Hot Encoding is applied to convert the categorical feature into numerical representation suitable for the machine learning model.
+
+The encoder is integrated into the Scikit-learn pipeline using `ColumnTransformer`.
 
 ## Train-Test Split
+
 The dataset was divided into:
-> Training samples: 8,000
-> Testing samples: 2,000
-The training set was used to train the Random Forest model, while the testing set was used to evaluate performance on unseen data.
+
+* Training samples: **8,000**
+* Testing samples: **2,000**
+
+A stratified split was used to preserve the class distribution between the training and testing datasets.
 
 ## Model
-A Random Forest Classifier was used for machine failure prediction.
-# Random Forest was selected because it:
-> Handles nonlinear relationships
-> Works well with tabular data
-> Can capture feature interactions
-> Provides feature importance
-> Does not require extensive feature scaling
-The preprocessing steps and Random Forest model were combined into a Scikit-learn Pipeline.
+
+A **Random Forest Classifier** was used for machine failure prediction.
+
+Random Forest was selected because it:
+
+* Handles nonlinear relationships
+* Works well with tabular data
+* Can capture feature interactions
+* Provides feature importance
+* Does not require extensive feature scaling
+
+The preprocessing steps and Random Forest classifier were combined into a Scikit-learn Pipeline.
 
 ## Model Performance
+
 The model achieved:
-  Accuracy: 97.95%
-  # Confusion Matrix
-  [[1914   18]
-   [  23   45]]
-  # Classification Report
-  | Class          | Precision | Recall | F1-Score |
-  | -------------- | --------- | ------ | -------- |
-  | 0 - No Failure | 0.99      | 0.99   | 0.99     |
-  | 1 - Failure    | 0.71      | 0.66   | 0.69     |
-  Since the dataset is imbalanced, accuracy was not considered the only evaluation metric. Precision, recall, F1-score, and the confusion matrix were also analyzed.
+
+**Accuracy: 97.95%**
+
+### Confusion Matrix
+
+```text
+[[1914   18]
+ [  23   45]]
+```
+
+### Classification Report
+
+| Class          | Precision | Recall | F1-Score |
+| -------------- | --------: | -----: | -------: |
+| 0 - No Failure |      0.99 |   0.99 |     0.99 |
+| 1 - Failure    |      0.71 |   0.66 |     0.69 |
+
+Because the dataset is imbalanced, accuracy was not treated as the only evaluation metric. Precision, recall, F1-score, and the confusion matrix were also considered.
 
 ## Permutation Feature Importance
-Permutation Importance was used to determine which features had the greatest influence on model performance.
+
+Permutation Importance was used to analyze which input features had the greatest influence on model performance.
+
 | Feature                 | Importance |
 | ----------------------- | ---------: |
 | Torque [Nm]             |   0.413591 |
@@ -144,10 +179,15 @@ Permutation Importance was used to determine which features had the greatest inf
 | Tool Wear [min]         |   0.138969 |
 | Process Temperature [K] |   0.071890 |
 | Type                    |   0.020821 |
-According to the analysis, Torque and Rotational Speed were the most influential features.
+
+According to the analysis, **Torque** and **Rotational Speed** were the most influential features.
 
 ## Classification Threshold
+
+The Random Forest model produces a failure probability.
+
 Different probability thresholds were evaluated using precision, recall, and F1-score.
+
 | Threshold | Precision | Recall | F1-Score |
 | --------: | --------: | -----: | -------: |
 |      0.20 |      0.39 |   0.88 |     0.54 |
@@ -157,53 +197,86 @@ Different probability thresholds were evaluated using precision, recall, and F1-
 |      0.40 |      0.61 |   0.75 |     0.67 |
 |      0.45 |      0.66 |   0.72 |     0.69 |
 |      0.50 |      0.71 |   0.66 |     0.69 |
-A threshold of 0.45 was selected based on the observed precision-recall trade-off.
-Therefore:
+
+A threshold of **0.45** was selected to provide a higher recall than the default 0.50 threshold while maintaining reasonable precision.
+
+The application therefore uses:
+
+```text
 Probability >= 0.45
         |
 Failure Predicted
+
 Probability < 0.45
         |
 No Failure Predicted
+```
 
 ## Risk Classification
-The application uses three risk levels.
-> Low Risk    : Probability < 0.30
-> Medium Risk : 0.30 <= Probability < 0.60
-> High Risk   : Probability >= 0.60
-The failure prediction threshold and risk thresholds are intentionally different.
+
+The application uses three risk levels:
+
+| Failure Probability | Risk Level  |
+| ------------------: | ----------- |
+|              < 0.30 | Low Risk    |
+|       0.30 – < 0.60 | Medium Risk |
+|             >= 0.60 | High Risk   |
+
+The **failure prediction threshold (0.45)** and **risk thresholds** are intentionally different.
+
+This allows the application to distinguish between the binary failure prediction and the broader operational risk level.
 
 ## Streamlit Application
+
 The project includes an interactive Streamlit web application.
-# Users can enter:
-> Machine Type
-> Air Temperature [K]
-> Process Temperature [K]
-> Rotational Speed [rpm]
-> Torque [Nm]
-> Tool Wear [min]
-# The application displays:
-> Failure Probability
-> Failure Prediction
-> Risk Level
-> Maintenance Recommendations
+
+### User Inputs
+
+Users can enter:
+
+* Machine Type
+* Air Temperature [K]
+* Process Temperature [K]
+* Rotational Speed [rpm]
+* Torque [Nm]
+* Tool Wear [min]
+
+### Application Outputs
+
+The application displays:
+
+* Failure Probability
+* Failure Prediction
+* Risk Level
+* Maintenance Recommendations
 
 ## Maintenance Recommendations
-The system provides recommendations based on machine conditions and predicted risk.
+
+The system provides maintenance recommendations based on predicted risk and machine operating conditions.
+
 Examples include:
-> Continue normal monitoring.
-> Schedule a maintenance inspection.
-> Check for excessive mechanical load or abnormal torque.
-> Inspect rotational-speed conditions.
-> Inspect tool wear and consider tool replacement.
+
+* Continue normal monitoring
+* Schedule a maintenance inspection
+* Check for excessive mechanical load or abnormal torque
+* Inspect rotational-speed conditions
+* Inspect tool wear and consider tool replacement
+
 These recommendations are intended to support maintenance decisions and should not replace professional industrial inspection or safety procedures.
 
 ## Saved Model
+
 The trained preprocessing and machine learning pipeline is saved as:
-  >  industrial_safety_model.pkl
-The saved model allows the Streamlit application to generate predictions without retraining the model each time.
+
+```text
+industrial_safety_model.pkl
+```
+
+The saved model allows the Streamlit application to generate predictions without retraining the model every time the application starts.
 
 ## Project Structure
+
+```text
 industrial-safety-predictive-maintenance/
 │
 ├── data/
@@ -216,64 +289,99 @@ industrial-safety-predictive-maintenance/
 ├── industrial_safety_model.pkl
 ├── README.md
 └── requirements.txt
+```
 
 ## Technologies Used
-> Python
-> Pandas
-> NumPy
-> Scikit-learn
-> Joblib
-> Matplotlib
-> Streamlit
-> Jupyter Notebook
-> Visual Studio Code
+
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* Joblib
+* Streamlit
+* Jupyter Notebook
+* Visual Studio Code
 
 ## Installation
-1. Clone or open the project
-2. Activate the virtual environment
-     .\venv\Scripts\Activate.ps1
-3. Install dependencies
-     pip install -r requirements.txt
-4. Run the application
-     python -m streamlit run app.py
-5. Open the application
-Open the following address in your browser:
-  > Open the local URL displayed in the terminal after starting the Streamlit application.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sreeja-Jalagam/industrial-safety-predictive-maintenance.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd industrial-safety-predictive-maintenance
+```
+
+### 3. Create and activate the virtual environment
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+### 6. Open the application
+
+Streamlit will display the local application URL in the terminal.
 
 ## Limitations
+
 This project is a predictive-maintenance prototype and is not a certified industrial safety system.
+
 The model was trained using the AI4I 2020 dataset, so its performance may differ when applied to real industrial equipment.
+
 The dataset is imbalanced, with substantially fewer failure cases than normal operating cases.
+
 The predicted probability should not be interpreted as a guaranteed real-world failure probability without probability calibration and external validation.
-# Real-world deployment would require:
-> Real industrial sensor data
-> External model validation
-> Continuous monitoring
-> Model performance monitoring
-> Safety engineering
-> Domain-expert supervision
+
+### Real-World Deployment Would Require
+
+* Real industrial sensor data
+* External model validation
+* Continuous monitoring
+* Model performance monitoring
+* Safety engineering
+* Domain-expert supervision
 
 ## Future Improvements
+
 Possible future improvements include:
-> Real-time IoT sensor integration
-> Continuous machine monitoring
-> Historical failure trend analysis
-> Automated maintenance scheduling
-> Real industrial data integration
-> Advanced anomaly detection
-> Real-time dashboard monitoring
-> Cloud deployment
-> Probability calibration
-> Automated high-risk alerts
-> Integration with industrial maintenance systems
+
+* Real-time IoT sensor integration
+* Continuous machine monitoring
+* Historical failure trend analysis
+* Automated maintenance scheduling
+* Real industrial data integration
+* Advanced anomaly detection
+* Real-time dashboard monitoring
+* Cloud deployment
+* Probability calibration
+* Automated high-risk alerts
+* Integration with industrial maintenance systems
 
 ## Conclusion
-This project demonstrates how Machine Learning can be applied to predictive maintenance.
+
+This project demonstrates how machine learning can be applied to predictive maintenance.
+
 A Random Forest Classifier analyzes machine operating parameters and produces a failure probability. The system then converts this probability into a failure prediction, risk level, and maintenance recommendations.
-The model achieved 97.95% accuracy on the test dataset, while the failure class achieved an F1-score of 0.69.
-Permutation Importance identified Torque and Rotational Speed as the most influential features.
-The final system combines Machine Learning, model interpretation, threshold analysis, risk classification, and a Streamlit interface into an end-to-end predictive maintenance System.
 
+The model achieved **97.95% accuracy** on the test dataset, while the failure class achieved an **F1-score of 0.69**.
 
+Permutation Importance identified **Torque** and **Rotational Speed** as the most influential features.
 
-
+The final system combines machine learning, model interpretation, threshold analysis, risk classification, and a Streamlit interface into an end-to-end predictive maintenance system.

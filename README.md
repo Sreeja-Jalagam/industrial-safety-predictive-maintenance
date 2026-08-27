@@ -249,6 +249,15 @@ The application displays:
 * Failure Prediction
 * Risk Level
 * Maintenance Recommendations
+## Application Screenshots
+
+### Machine Parameters
+
+![Machine Parameters](assets/app_input.png)
+
+### Prediction Results
+
+![Prediction Results](assets/app_prediction.png)
 
 ## Maintenance Recommendations
 

@@ -59,31 +59,55 @@ The dataset also contains failure-mode indicators such as TWF, HDF, PWF, OSF, an
 
 ## Machine Learning Workflow
 
-```text
-Dataset
-   |
-Data Analysis
-   |
+AI4I 2020 Dataset
+        ↓
+Data Exploration
+        ↓
 Data Preprocessing
-   |
-One-Hot Encoding
-   |
+        ↓
+Feature Selection
+        ↓
 Train-Test Split
-   |
-Random Forest Classifier
-   |
-Model Evaluation
-   |
-Permutation Importance
-   |
-Threshold Analysis
-   |
-Risk Classification
-   |
+        ↓
+┌───────────────────────┐
+│                       │
+↓                       ↓
+Logistic Regression   Random Forest
+   Baseline              Model
+│                       │
+└───────────┬───────────┘
+            ↓
+     Model Evaluation
+            ↓
+     Model Comparison
+            ↓
+   Final Model Selection
+            ↓
+      Random Forest
+            ↓
+  Permutation Importance
+            ↓
+    Threshold Analysis
+            ↓
+ Failure Threshold = 0.45
+            ↓
+    Risk Classification
+      ↙      ↓       ↘
+   Low     Medium    High
+            ↓
 Maintenance Recommendations
-   |
-Streamlit Application
-```
+            ↓
+  Save Trained Model (.pkl)
+            ↓
+   Streamlit Application
+            ↓
+    User Input Parameters
+            ↓
+   Failure Probability
+            ↓
+      Risk Prediction
+            ↓
+Maintenance Recommendation
 
 ## Data Preprocessing
 

@@ -131,19 +131,24 @@ The dataset was divided into:
 
 A stratified split was used to preserve the class distribution between the training and testing datasets.
 
-## Model
+## Model Comparison
 
-A **Random Forest Classifier** was used for machine failure prediction.
+Two classification models were evaluated using the same train-test split and preprocessing pipeline.
 
-Random Forest was selected because it:
+| Metric    | Logistic Regression | Random Forest |
+| --------- | ------------------: | ------------: |
+| Precision |              14.36% |    **71.00%** |
+| Recall    |          **82.35%** |        66.00% |
+| F1-score  |              24.45% |    **69.00%** |
+| Accuracy  |              82.70% |    **97.95%** |
 
-* Handles nonlinear relationships
-* Works well with tabular data
-* Can capture feature interactions
-* Provides feature importance
-* Does not require extensive feature scaling
+### Model Selection
 
-The preprocessing steps and Random Forest classifier were combined into a Scikit-learn Pipeline.
+Logistic Regression achieved higher recall (82.35%), meaning it detected more of the actual machine failures. However, its very low precision (14.36%) indicates that it generated a large number of false alarms.
+
+Random Forest achieved substantially higher precision (71.00%) and F1-score (69.00%), while also achieving higher overall accuracy (97.95%). Although its recall (66.00%) was lower than Logistic Regression, it provided a better balance between detecting failures and limiting false alarms.
+
+Therefore, **Random Forest was selected as the final model for deployment**.
 
 ## Model Performance
 
@@ -357,6 +362,8 @@ The model was trained using the AI4I 2020 dataset, so its performance may differ
 The dataset is imbalanced, with substantially fewer failure cases than normal operating cases.
 
 The predicted probability should not be interpreted as a guaranteed real-world failure probability without probability calibration and external validation.
+
+The Logistic Regression vs. Random Forest comparison used a single train-test split rather than cross-validation, so the exact size of the performance gap between the two models should be treated as indicative rather than statistically confirmed.
 
 ### Real-World Deployment Would Require
 
